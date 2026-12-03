@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Jamiu Data Services</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A9D63">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230A9D63'/%3E%3Ctext x='50' y='68' font-size='58' font-weight='700' text-anchor='middle' fill='white' font-family='Arial'%3EJ%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#F2F5F4;--card:#fff;--fg:#0E1A16;--mut:#66756E;--line:#E4EAE7;--pri:#0A9D63;--pri-d:#087F50;--pf:#fff;--soft:#E9F6F0;--bad:#E04545;--sh:0 1px 2px rgba(14,26,22,.05),0 4px 14px rgba(14,26,22,.05);color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0A110E;--card:#131C18;--fg:#E9F2EE;--mut:#8FA399;--line:#22302A;--pri:#2FD08B;--pri-d:#1FB877;--pf:#06130C;--soft:#17261F;--bad:#FF7A7A;--sh:none;color-scheme:dark}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;padding-top:env(safe-area-inset-top,0px)}
+main{max-width:560px;margin:0 auto;padding:0 16px 110px}
+small,.m{color:var(--mut)}small{font-size:12.5px}
+.top{display:flex;align-items:center;gap:10px;padding:14px 0;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+.top h1{flex:1;font-size:18px;margin:0;font-weight:600}.top h1.c2{text-align:center}.sp2{width:40px}
+.ib{width:40px;height:40px;border:0;background:var(--card);border-radius:12px;display:grid;place-items:center;color:var(--fg);cursor:pointer;box-shadow:var(--sh)}
+.av{width:42px;height:42px;border-radius:50%;background:var(--pri);color:var(--pf);display:grid;place-items:center;font-weight:700;font-size:17px}
+.hi small{display:block}.hi b{font-size:17px}.grow{flex:1;min-width:0}
+.bal{background:linear-gradient(135deg,var(--pri-d),var(--pri));color:#fff;border-radius:20px;padding:18px;box-shadow:var(--sh)}
+.bal small{color:rgba(255,255,255,.85)}.bal .amt{font-size:31px;font-weight:700;letter-spacing:-.5px;margin:6px 0 16px;display:flex;align-items:center;gap:10px}
+.bal .ib{background:rgba(255,255,255,.18);box-shadow:none;color:#fff;width:34px;height:34px;border-radius:50%}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.pill{background:#fff;color:#087F50;border:0;border-radius:99px;padding:10px 16px;font:inherit;font-weight:600;display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.pill.g{background:rgba(255,255,255,.2);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 4px;background:var(--card);border-radius:18px;padding:18px 6px;box-shadow:var(--sh)}
+.sv{border:0;background:none;color:var(--fg);font:inherit;font-size:12px;font-weight:500;display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;padding:0;text-align:center}
+.ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,currentColor 14%,transparent)}
+.t1{color:#0A9D63}.t2{color:#2F6BFF}.t3{color:#E08A00}.t4{color:#7A45E5}.t5{color:#E04557}.t6{color:#0891A5}.t7{color:#E0662B}.t8{color:#5B7A8A}
+.sv span{color:var(--fg)}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:24px 0 10px}.sec h2{font-size:16px;margin:0;font-weight:600}
+.lk{border:0;background:none;color:var(--pri);font:inherit;font-weight:600;font-size:13px;cursor:pointer;padding:0}
+.c{background:var(--card);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:var(--sh)}
+.tx{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}.tx:last-child{border:0}
+.tx .ic{width:42px;height:42px;border-radius:12px}.tx b{display:block;font-weight:600;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx .r{text-align:right}.tx .r b{font-size:14.5px}
+.st{font-size:11.5px;font-weight:600;text-transform:capitalize}.successful,.approved,.verified{color:var(--pri)}.failed,.rejected{color:var(--bad)}.pending,.processing,.unverified{color:var(--mut)}
+label{display:block;font-size:13px;font-weight:600;color:var(--mut)}
+input,select{width:100%;height:50px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);font:inherit;font-size:16px;margin:6px 0 14px;outline:none}
+input:focus,select:focus{border-color:var(--pri)}input[type=file]{height:auto;padding:12px}input[type=checkbox]{width:auto;height:auto;margin:0}
+.btn{border:0;border-radius:14px;height:50px;padding:0 20px;font:inherit;font-weight:600;font-size:16px;background:var(--pri);color:var(--pf);cursor:pointer;width:100%}
+.btn:disabled{opacity:.55}.btn.o{background:transparent;border:1.5px solid var(--line);color:var(--fg)}.btn.s{height:36px;font-size:13px;width:auto;padding:0 14px;border-radius:10px}.btn.d{background:var(--bad);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}.row>.btn{flex:1}.row>.btn.s{flex:none}
+.nets{display:flex;gap:10px;margin:8px 0 16px}.nb{flex:1;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:6px;font:inherit;font-size:12px;font-weight:600;color:var(--fg);cursor:pointer}
+.nb.on{border-color:var(--pri);background:var(--soft)}.dot{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:12px}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 0 14px;padding-bottom:2px}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid var(--line);background:var(--card);color:var(--fg);border-radius:99px;padding:7px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}.chip.on{background:var(--pri);border-color:var(--pri);color:var(--pf)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.pl{border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:14px 6px 12px;text-align:center;cursor:pointer;color:var(--fg);font:inherit}
+.pl.on{border-color:var(--pri);background:var(--soft)}.pl b{display:block;font-size:17px;font-weight:700}.pl small{display:block;margin-top:2px}.pl .pr{display:block;margin-top:8px;font-weight:600;color:var(--pri);font-size:13px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.shx{background:var(--card);width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px))}
+.shx h3{margin:0 0 4px;font-size:18px}.rw{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px}.rw span:first-child{color:var(--mut)}.rw span:last-child{font-weight:600;text-align:right;word-break:break-word}
+.warn{color:var(--bad);font-size:13.5px;font-weight:600;margin:10px 0 0}
+.rh{text-align:center;padding:14px 0 6px}.ring{width:70px;height:70px;border-radius:50%;display:grid;place-items:center;margin:0 auto 12px;background:color-mix(in srgb,currentColor 14%,transparent)}
+.rh h2{margin:0 0 4px;font-size:19px}.rh .big{font-size:30px;font-weight:700;letter-spacing:-.5px;margin-top:6px}
+.tok{font:600 17px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--soft);padding:12px;border-radius:12px;word-break:break-all;margin:6px 0;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.tok button{border:0;background:none;color:var(--pri);cursor:pointer;flex:none}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px);z-index:10}
+nav>div{display:flex;width:100%;max-width:560px}nav button{flex:1;border:0;background:none;color:var(--mut);padding:9px 2px 8px;font:inherit;font-size:11px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}nav button.on{color:var(--pri)}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:11px 18px;border-radius:12px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;text-align:center;z-index:30}#toast.on{opacity:1}
+.k{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.k .c{margin:0}.k b{font-size:20px;display:block}
+.menu{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer;width:100%;background:none;border-left:0;border-right:0;border-top:0;font:inherit;color:var(--fg);text-align:left}.menu:last-child{border:0}.menu .grow{font-weight:600}
+.pillst{display:inline-block;padding:4px 10px;border-radius:99px;background:var(--soft);font-size:12px;font-weight:600;text-transform:capitalize}
+.code{font-size:28px;letter-spacing:8px;text-align:center}
+.logo{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,var(--pri-d),var(--pri));color:#fff;display:grid;place-items:center;font-weight:800;font-size:28px;margin:44px 0 18px}
+a.menu{text-decoration:none}.m a,.legal a{color:var(--pri);font-weight:600;text-decoration:none}.legal{text-align:center;margin-top:24px;font-size:13px;color:var(--mut)}
+details summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between}details summary::-webkit-details-marker{display:none}
+</style></head><body><div id="app"><main><p class="m" style="margin-top:40px">Loading…</p></main></div><div id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const SB_URL='https://yznyxteqmmqlchfxnbzx.supabase.co',SB_KEY='sb_publishable_eOTFqVmBd2MISnl8bRf1Yg_tOanBYBL';
+const sb=supabase.createClient(SB_URL,SB_KEY);
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N=n=>'₦'+Number(n||0).toLocaleString('en-NG',{minimumFractionDigits:2,maximumFractionDigits:2});
+const DT=t=>new Date(t).toLocaleString('en-NG',{dateStyle:'medium',timeStyle:'short'});
+const IC={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',wallet:'<path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14" r="1.2"/>',list:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',phone:'<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>',wifi:'<path d="M2 9a15 15 0 0 1 20 0"/><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.2" r=".8"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',tv:'<rect x="3" y="7" width="18" height="12" rx="2"/><path d="M8 3l4 4 4-4"/>',cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/>',swap:'<path d="M7 7h12l-3-3M17 17H5l3 3"/>',gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9"/><path d="M12 8c-2-4-6-3-5 0 .5 1.5 3 1.5 5 0zM12 8c2-4 6-3 5 0-.5 1.5-3 1.5-5 0z"/>',plus:'<path d="M12 5v14M5 12h14"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',eyeoff:'<path d="M3 3l18 18"/><path d="M10.6 6.1A9.9 9.9 0 0 1 12 6c6 0 10 6 10 6a17 17 0 0 1-3.2 3.7M6.5 6.9A16.5 16.5 0 0 0 2 12s4 7 10 7a9.6 9.6 0 0 0 4-.9"/>',back:'<path d="M15 5l-7 7 7 7"/>',chev:'<path d="M9 5l7 7-7 7"/>',check:'<path d="M5 12.5l4.5 4.5L19 7"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>',out:'<path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5"/><path d="M15 8l4 4-4 4M9 12h10"/>',down:'<path d="M12 4v14M6 12l6 6 6-6"/>',card:'<rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>'};
+const I=(n,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
+const NN={mtn:'MTN',airtel:'Airtel',glo:'Glo',etisalat:'9mobile'},NC={mtn:['#FFCC00','#111','MTN'],airtel:['#E4002B','#fff','A'],glo:['#2DAA4A','#fff','GLO'],etisalat:['#00775A','#fff','9']};
+const PFX={mtn:['0803','0806','0703','0706','0813','0816','0810','0814','0903','0906','0913','0916','0704'],airtel:['0802','0808','0708','0812','0701','0902','0901','0904','0907','0912'],glo:['0805','0807','0705','0815','0811','0905','0915'],etisalat:['0809','0818','0817','0909','0908']};
+const DISCO={'ikeja-electric':'Ikeja','eko-electric':'Eko','abuja-electric':'Abuja','portharcourt-electric':'Port Harcourt','jos-electric':'Jos','kano-electric':'Kano','ibadan-electric':'Ibadan','benin-electric':'Benin','enugu-electric':'Enugu','kaduna-electric':'Kaduna','yola-electric':'Yola'};
+const CAB={dstv:'DStv',gotv:'GOtv',startimes:'StarTimes'};
+const TN={airtime:'Airtime',data:'Data',electricity:'Electricity',cable:'TV',exam_pin:'Exam pins',wallet_funding:'Wallet funding',a2c:'Airtime to cash'};
+const TI={airtime:['phone','t1'],data:['wifi','t2'],electricity:['bolt','t3'],cable:['tv','t4'],exam_pin:['cap','t5'],wallet_funding:['down','t8']};
+const SVC=[['airtime','Airtime','phone','t1'],['data','Data','wifi','t2'],['electricity','Electricity','bolt','t3'],['cable','TV','tv','t4'],['exam_pin','Exam pins','cap','t5'],['a2c','Airtime to cash','swap','t6'],['refs','Referral','gift','t7'],['wallet','Add money','plus','t8']];
+let U=null,PR=null,ADM=false,V='home',P=null,O={},C={},hide=false,busy=false;
+const T=m=>{const t=$('#toast');t.textContent=m;t.className='on';clearTimeout(T.h);T.h=setTimeout(()=>t.className='',3200)};
+const vf=n=>esc(O.f&&O.f[n]!=null?O.f[n]:'');
+const ph=s=>{s=String(s||'').replace(/[\s\-()]/g,'');if(s.startsWith('+234'))s='0'+s.slice(4);else if(s.startsWith('234')&&s.length===13)s='0'+s.slice(3);return s};
+const detect=s=>{const p=ph(s).slice(0,4);for(const k in PFX)if(PFX[k].includes(p))return k;return null};
+const sellp=(p,s)=>Math.round((p+(+s.fixed_profit||0)+p*(+s.percentage_profit||0)/100+Number.EPSILON)*100)/100;
+function parsePlan(v){const n=v.name,m=n.match(/(\d+(?:\.\d+)?)\s*(TB|GB|MB)/i),d=n.match(/(\d+)\s*(hrs?|hours?|days?|weeks?|wks?|months?)\b/i);let days=null,valid='';
+ if(d){const x=+d[1],u=d[2].toLowerCase();days=/^h/.test(u)?x/24:/^d/.test(u)?x:/^w/.test(u)?x*7:x*30;valid=x+' '+(/^h/.test(u)?(x>1?'hours':'hour'):/^d/.test(u)?(x>1?'days':'day'):/^w/.test(u)?(x>1?'weeks':'week'):(x>1?'months':'month'))}
+ else if(/daily/i.test(n)){days=1;valid='1 day'}else if(/weekly/i.test(n)){days=7;valid='7 days'}else if(/monthly/i.test(n)){days=30;valid='30 days'}
+ return{code:v.code,price:v.price,name:n,size:m?m[1]+m[2].toUpperCase():null,valid,tab:days==null?'Others':days<=2?'Daily':days<=14?'Weekly':'Monthly'}}
+const recents=()=>{try{return JSON.parse(localStorage.getItem('jds_r_'+U.id)||'[]')}catch(e){return[]}};
+const addRecent=p=>{try{const l=[p,...recents().filter(x=>x!==p)].slice(0,5);localStorage.setItem('jds_r_'+U.id,JSON.stringify(l))}catch(e){}};
+
+async function fn(body){const {data:{session}}=await sb.auth.getSession();if(!session)throw new Error('Please sign in again.');
+ const r=await fetch(SB_URL+'/functions/v1/vtpass',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.access_token,apikey:SB_KEY},body:JSON.stringify(body)});return r.json()}
+const must=({data,error})=>{if(error)throw new Error(error.message);return data};
+async function wallet(){return must(await sb.from('wallets').select('balance').eq('user_id',U.id).single()).balance}
+async function txs(n){return must(await sb.from('transactions').select('*').eq('user_id',U.id).order('created_at',{ascending:false}).limit(n))}
+
+async function boot(){const {data:{session}}=await sb.auth.getSession();if(!session){U=null;draw();return}
+ U=session.user;try{PR=must(await sb.from('profiles').select('*').eq('id',U.id).single());ADM=must(await sb.from('user_roles').select('role').eq('user_id',U.id)).some(r=>r.role==='admin')}catch(e){T(e.message)}
+ await go('home')}
+async function go(v,p){V=v;P=p;O={};if(v==='receipt')C.r=null;draw(true);
+ try{
+  if(v==='home'){[C.bal,C.tx]=await Promise.all([wallet(),txs(5)])}
+  else if(v==='history'){C.tx=await txs(60)}
+  else if(v==='receipt')C.r=must(await sb.from('transactions').select('*').eq('request_id',p).eq('user_id',U.id).single());
+  else if(v==='wallet'){const [b,g,f]=await Promise.all([wallet(),sb.from('service_settings').select('*').eq('service_id','general').single(),sb.from('manual_funding_requests').select('*').eq('user_id',U.id).order('created_at',{ascending:false}).limit(20)]);C.bal=b;C.gen=must(g);C.fund=must(f)}
+  else if(v==='refs'){const [a,b]=await Promise.all([sb.from('profiles').select('*').eq('id',U.id).single(),sb.from('referrals').select('*').eq('owner_id',U.id).order('created_at',{ascending:false})]);PR=must(a);C.refs=must(b)}
+  else if(v==='profile')PR=must(await sb.from('profiles').select('*').eq('id',U.id).single());
+  else if(v==='svc'){await Promise.all([wallet().then(b=>{C.bal=b}),svcLoad(p)])}
+  else if(v==='admin')await adminLoad();
+ }catch(e){T(e.message||'Something went wrong.')}
+ draw();scrollTo(0,0)}
+const VC={};
+async function getVars(sid){const c=VC[sid];if(c&&Date.now()-c.t<6e5)return c.v;const r=await fn({action:'variations',serviceID:sid});if(r.ok){VC[sid]={t:Date.now(),v:r.variations};return r.variations}T(r.error||'Could not load plans.');return[]}
+async function svcLoad(t,sid){
+ if(t==='a2c'){C.gen=must(await sb.from('service_settings').select('*').eq('service_id','general').single());return}
+ if(t==='airtime'||t==='electricity'){if(t==='airtime')O.net=sid||O.net||'mtn';C.ss=must(await sb.from('service_settings').select('fixed_profit,percentage_profit').eq('service_id',t).maybeSingle())||{fixed_profit:0,percentage_profit:0};return}
+ if(t==='data'){O.net=sid||O.net||'mtn';O.sid=O.net+'-data'}else if(t==='cable'){O.net=sid||O.net||'dstv';O.sid=O.net}else if(t==='exam_pin'){O.sid='waec'}else return;
+ O.vars=await getVars(O.sid);
+ if(t==='data'){O.plans=O.vars.map(parsePlan);const tabs=['Daily','Weekly','Monthly','Others'].filter(x=>O.plans.some(p=>p.tab===x));O.tab=tabs[0]||'Others'}}
+const keep=()=>{const f=document.querySelector('form[data-f=buy]');if(f)O.f=Object.assign(O.f||{},Object.fromEntries(new FormData(f)))};
+
+document.addEventListener('click',async e=>{const el=e.target.closest('[data-go],[data-a]');if(!el)return;const d=el.dataset;
+ if(d.go){go(d.go,d.p);return}
+ try{await A[d.a](d,el)}catch(x){T(x.message||'Something went wrong.');busy=false}});
+document.addEventListener('submit',async e=>{const f=e.target.closest('form[data-f]');if(!f)return;e.preventDefault();if(busy)return;busy=true;
+ const b=f.querySelector('button:not([type=button])');if(b)b.disabled=true;
+ try{await F[f.dataset.f](Object.fromEntries(new FormData(f)),f)}catch(x){T(x.message||'Something went wrong.')}
+ busy=false;if(b)b.disabled=false});
+document.addEventListener('change',async e=>{const i=e.target;if(i.name!=='phone'||V!=='svc'||(P!=='airtime'&&P!=='data'))return;const n=detect(i.value);
+ if(n&&n!==O.net){keep();O.plan=null;await svcLoad(P,n);T('Network set to '+NN[n]);draw()}});
+
+const A={
+ eye(){hide=!hide;draw()},
+ async net(d){keep();O.plan=null;O.cust=null;await svcLoad(P,d.p);draw()},
+ pick(d){keep();O.plan=d.p;draw()},tab(d){keep();O.tab=d.p;draw()},
+ fill(d){keep();O.f=O.f||{};O.f.phone=d.p;draw()},
+ amt(d){const i=document.querySelector('[name=amt],[name=amount]');if(i)i.value=d.p},
+ flt(d){O.flt=d.p;draw()},
+ mode(d){O.mode=d.p;O.step=0;draw()},
+ async out(){await sb.auth.signOut();U=null;PR=null;ADM=false;V='home';O={};draw()},
+ async resend(){await F.email({email:O.email},null,true)},back(){O.step=0;draw()},
+ cancel(){O.sheet=null;draw()},
+ async confirm(){const s=O.sheet;if(!s||busy)return;busy=true;try{const r=await fn(s.body);O.sheet=null;
+   if(r.requestId){if(P==='airtime'||P==='data')addRecent(s.body.phone);T(r.status==='successful'?'Payment successful.':r.status==='pending'?'Payment is processing.':(r.error||'Payment failed.'));busy=false;return go('receipt',r.requestId)}
+   draw();T(r.error||'Purchase could not start.')}finally{busy=false}},
+ copy(d){navigator.clipboard&&navigator.clipboard.writeText(d.p).then(()=>T('Copied'),()=>T('Could not copy'))},
+ async requery(d){const r=await fn({action:'requery',requestId:d.p});if(!r.ok)return T(r.error);T(r.status==='pending'?(r.message||'Still processing.'):'Status: '+r.status);go('receipt',d.p)},
+ async fok(d){must(await sb.rpc('admin_approve_manual_funding',{p_request_id:d.p}));T('Funding approved.');go('admin')},
+ async fno(d){must(await sb.rpc('admin_reject_manual_funding',{p_request_id:d.p}));T('Funding rejected.');go('admin')},
+ async kok(d){must(await sb.rpc('review_kyc_document',{p_user_id:d.p,p_status:d.s}));T('Updated.');go('admin')},
+ async kview(d){const {data,error}=await sb.storage.from('jamiu-kyc').createSignedUrl(d.p,300);if(error)return T(error.message);window.open(data.signedUrl,'_blank')}
+};
+
+function sheet(rows,total,body,title){return {title,rows,total,body}}
+const pinOk=(p,p2)=>{p=String(p||'');if(!/^\d{6,10}$/.test(p))return 'Use 6 to 10 digits for your PIN.';if(p!==p2)return 'The two PINs do not match.';if(/^(\d)\1+$/.test(p)||'01234567890123'.includes(p)||'98765432109876'.includes(p))return 'That PIN is too easy to guess. Choose another.';return ''};
+const F={
+ async email(d,f,resend){const email=(d.email||'').trim().toLowerCase();if(!email)return T('Enter your email.');const isNew=O.mode==='new';
+  const opt={shouldCreateUser:isNew,emailRedirectTo:location.origin+'/'};
+  if(isNew){opt.data={full_name:(d.full_name||'').trim(),phone_number:(d.phone||'').trim(),referral_code:(d.ref||'').trim().toUpperCase()}}
+  const {error}=await sb.auth.signInWithOtp({email,options:opt});
+  if(error)return T(/not allowed|not found|signup/i.test(error.message)?'No account found for that email. Create an account first.':error.message);
+  O.email=email;O.step=1;T(resend?'New code sent.':'Code sent. Check your email.');draw()},
+ async code(d){const {error}=await sb.auth.verifyOtp({email:O.email,token:(d.token||'').trim(),type:'email'});if(error)return T('That code is wrong or has expired.');O.step=2;draw()},
+ async login(d){const email=(d.email||'').trim().toLowerCase();const {error}=await sb.auth.signInWithPassword({email,password:d.pin});
+  if(error)return T('Wrong email or PIN. No PIN yet? Tap "Forgot PIN or no PIN yet?".');await boot()},
+ async pin(d){const e=pinOk(d.pin,d.pin2);if(e)return T(e);const {error}=await sb.auth.updateUser({password:d.pin});if(error)return T(error.message);T('PIN saved.');await boot()},
+ async newpin(d,f){const e=pinOk(d.pin,d.pin2);if(e)return T(e);const {error}=await sb.auth.updateUser({password:d.pin});if(error)return T(error.message);T('PIN changed.');f.reset()},
+ async buy(d){O.f=Object.assign(O.f||{},d);const t=P,phone=ph(d.phone||'');
+  if(t==='airtime'){if(!/^\d{11,12}$/.test(phone))return T('Enter a valid phone number.');const a=+d.amount;if(!(a>=50&&a<=50000))return T('Airtime must be ₦50 to ₦50,000.');
+   const tot=sellp(a,C.ss||{});O.sheet=sheet([['Service',NN[O.net]+' airtime'],['Phone number',phone],['Amount',N(a)]].concat(tot>a?[['Service fee',N(tot-a)]]:[]),tot,{action:'purchase',serviceID:O.net,amount:a,phone},'Confirm airtime')}
+  else if(t==='data'){if(!/^\d{11,12}$/.test(phone))return T('Enter a valid phone number.');const p=(O.plans||[]).find(x=>x.code===O.plan);if(!p)return T('Choose a data plan.');
+   O.sheet=sheet([['Network',NN[O.net]],['Plan',p.size?p.size+(p.valid?' · '+p.valid:''):p.name],['Phone number',phone]],p.price,{action:'purchase',serviceID:O.sid,variationCode:p.code,billersCode:phone,phone},'Confirm data')}
+  else if(t==='electricity'){const ph2=ph(d.phone);if(!/^\d{11,12}$/.test(ph2))return T('Enter a valid phone number.');
+   if(!O.cust){const r=await fn({action:'verify',serviceID:d.disco,billersCode:d.meter,meterType:d.mt});if(!r.ok)return T(r.error);O.cust=r.customer+(r.details?' · '+r.details:'');return draw()}
+   const a=+d.amount;if(!(a>=500))return T('Minimum is ₦500.');const tot=sellp(a,C.ss||{});
+   O.sheet=sheet([['Disco',DISCO[d.disco]],['Meter',d.meter],['Customer',O.cust],['Amount',N(a)]].concat(tot>a?[['Service fee',N(tot-a)]]:[]),tot,{action:'purchase',serviceID:d.disco,billersCode:d.meter,meterType:d.mt,amount:a,phone:ph2},'Confirm payment')}
+  else if(t==='cable'){const ph2=ph(d.phone),v=(O.vars||[]).find(x=>x.code===d.plan);if(!/^\d{11,12}$/.test(ph2))return T('Enter a valid phone number.');if(!v)return T('Choose a bouquet.');
+   if(!O.cust){const r=await fn({action:'verify',serviceID:O.sid,billersCode:d.card});if(!r.ok)return T(r.error);O.cust=r.customer+(r.details?' · '+r.details:'');return draw()}
+   O.sheet=sheet([['Provider',CAB[O.sid]],['Bouquet',v.name],['Smartcard',d.card],['Customer',O.cust]],v.price,{action:'purchase',serviceID:O.sid,variationCode:v.code,billersCode:d.card,phone:ph2},'Confirm subscription')}
+  else if(t==='exam_pin'){const ph2=ph(d.phone),v=(O.vars||[]).find(x=>x.code===d.plan);if(!/^\d{11,12}$/.test(ph2))return T('Enter a valid phone number.');if(!v)return T('Choose a product.');
+   O.sheet=sheet([['Product',v.name],['Phone number',ph2]],v.price,{action:'purchase',serviceID:'waec',variationCode:v.code,quantity:1,phone:ph2},'Confirm purchase')}
+  draw()},
+ async pay(d){const amt=+d.amt;if(!(amt>=100))return T('Enter at least ₦100.');const {data:{session}}=await sb.auth.getSession();if(!session)return T('Please sign in again.');
+  const r=await (await fetch(SB_URL+'/functions/v1/paystack-init',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.access_token,apikey:SB_KEY},body:JSON.stringify({amount:amt})})).json();
+  if(!r.ok)return T(r.error||'Could not start the payment.');location.href=r.url},
+ async fund(d){const amt=+d.amt;if(!(amt>0)||!d.ref.trim())return T('Enter the amount and your bank reference.');
+  must(await sb.from('manual_funding_requests').insert({user_id:U.id,amount:amt,bank_reference:d.ref.trim(),note:(d.note||'').trim()||null}));T('Funding request sent for approval.');go('wallet')},
+ async prof(d){must(await sb.from('profiles').update({full_name:d.name.trim(),phone_number:d.phone.trim(),updated_at:new Date().toISOString()}).eq('id',U.id));T('Profile saved.');go('profile')},
+ async kyc(d){const file=d.doc;if(!file||!file.size)return T('Choose a document first.');if(file.size>5e6)return T('File must be under 5 MB.');
+  const path=U.id+'/'+Date.now()+'-'+file.name.replace(/[^\w.\-]/g,'_');must(await sb.storage.from('jamiu-kyc').upload(path,file,{upsert:false}));must(await sb.rpc('submit_kyc_document',{p_document_path:path}));T('Document submitted for review.');go('profile')},
+ async set(d,f){const row={enabled:!!f.querySelector('[name=on]').checked,fixed_profit:Math.max(0,+d.fixed||0),percentage_profit:Math.min(100,Math.max(0,+d.pct||0)),updated_at:new Date().toISOString()};must(await sb.from('service_settings').update(row).eq('service_id',f.dataset.t));T('Saved.')},
+ async gen(d){must(await sb.from('service_settings').update({funding_bank_name:d.bank,funding_account_name:d.aname,funding_account_number:d.acct,airtime_cash_rate:Math.min(100,Math.max(0,+d.rate||0)),airtime_cash_receiver_phone:d.rphone,airtime_cash_note:d.note,updated_at:new Date().toISOString()}).eq('service_id','general'));T('Saved.')}
+};
+async function adminLoad(){const [a,b,c,d]=await Promise.all([sb.rpc('admin_dashboard_summary'),sb.from('manual_funding_requests').select('*,profiles(full_name,email)').eq('status','pending').order('created_at'),sb.from('profiles').select('id,full_name,email,kyc_document_url').eq('kyc_status','pending'),sb.from('service_settings').select('*')]);
+ C.sum=must(a);C.pf=must(b);C.pk=must(c);C.set=must(d);C.cfg=null;
+ fn({action:'config'}).then(r=>{C.cfg=r.ok?r:null;if(V==='admin')draw()}).catch(()=>{if(V==='admin')draw()})}
+
+const fld=(l,n,t='text',x='')=>`<label>${l}<input name="${n}" type="${t}" value="${vf(n)}" ${x}></label>`;
+const sel=(l,n,o,cur)=>`<label>${l}<select name="${n}">${o.map(([k,t])=>`<option value="${esc(k)}"${String(k)===String(cur)?' selected':''}>${esc(t)}</option>`).join('')}</select></label>`;
+const bar=(t,back)=>`<div class="top">${back?`<button class="ib" data-go="${back}" aria-label="Back">${I('back')}</button>`:''}<h1 class="${back?'c2':''}">${t}</h1>${back?'<span class="sp2"></span>':''}</div>`;
+const netRow=cur=>`<div class="nets">${Object.keys(NN).map(k=>`<button type="button" class="nb${k===cur?' on':''}" data-a="net" data-p="${k}"><span class="dot" style="background:${NC[k][0]};color:${NC[k][1]}">${NC[k][2]}</span>${NN[k]}</button>`).join('')}</div>`;
+const provRow=cur=>`<div class="chips">${Object.keys(CAB).map(k=>`<button type="button" class="chip${k===cur?' on':''}" data-a="net" data-p="${k}">${CAB[k]}</button>`).join('')}</div>`;
+const txRow=t=>{const [i,c]=TI[t.transaction_type]||['list','t8'];return `<div class="tx" data-go="receipt" data-p="${esc(t.request_id)}"><div class="ic ${c}">${I(i,20)}</div><div class="grow"><b>${esc(t.product_name)}</b><small>${DT(t.created_at)}</small></div><div class="r"><b>${t.transaction_type==='wallet_funding'?'+':'-'}${N(t.amount)}</b><span class="st ${t.status}">${t.status}</span></div></div>`};
+const txl=l=>l&&l.length?l.map(txRow).join(''):'<p class="m" style="text-align:center;padding:18px 0">No transactions yet.</p>';
+const grid=()=>`<div class="grid">${SVC.map(([k,t,i,c])=>`<button class="sv" data-go="${k==='refs'||k==='wallet'?k:'svc'}"${k==='refs'||k==='wallet'?'':` data-p="${k}"`}><span class="ic ${c}">${I(i,22)}</span><span>${t}</span></button>`).join('')}</div>`;
+const amts=a=>`<div class="chips">${a.map(x=>`<button type="button" class="chip" data-a="amt" data-p="${x}">₦${x.toLocaleString()}</button>`).join('')}</div>`;
+const SB='<button class="btn">';
+const legal='<p class="legal"><a href="/privacy.html">Privacy Policy</a> &middot; <a href="/terms.html">Terms of Use</a></p>';
+
+function auth(){const m=O.mode||'login';
+ const head=(t,x)=>`<div class="logo">J</div><h1 style="margin:0 0 6px;font-size:26px">${t}</h1><p class="m" style="margin:0 0 22px">${x}</p>`;
+ const pinf=(l,n,a)=>`<label>${l}<input name="${n}" type="password" inputmode="numeric" autocomplete="${a}" maxlength="10" required></label>`;
+ if(O.step===2)return `<main>${head('Create your PIN','Choose a PIN of 6 to 10 digits. You will use it to sign in, so no email is needed next time.')}<form data-f="pin">${pinf('New PIN','pin','new-password')}${pinf('Confirm PIN','pin2','new-password')}${SB}Save PIN and continue</button></form></main>`;
+ if(O.step===1)return `<main>${head('Enter your code',`We sent a 6-digit code to <b>${esc(O.email)}</b>. It may take a minute. Check your spam folder if you don't see it.`)}<form data-f="code"><input class="code" name="token" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required autofocus>${SB}Verify</button></form><div class="row" style="margin-top:12px"><button class="btn o s" data-a="resend">Send a new code</button><button class="btn o s" data-a="back">Change email</button></div></main>`;
+ if(m==='login')return `<main>${head('Welcome back','Sign in with your email and PIN.')}<form data-f="login">${fld('Email address','email','email','required autocomplete=email')}${pinf('PIN','pin','current-password')}${SB}Sign in</button></form><div class="row" style="margin-top:12px"><button class="btn o s" data-a="mode" data-p="forgot">Forgot PIN or no PIN yet?</button><button class="btn o s" data-a="mode" data-p="new">Create an account</button></div>${legal}</main>`;
+ return `<main>${head(m==='new'?'Create your account':'Set or reset your PIN',m==='new'?'We email you a code once to verify your email. Then you create a PIN.':'We email you a code. Then you choose a new PIN.')}<form data-f="email">${fld('Email address','email','email','required autocomplete=email')}${m==='new'?fld('Full name','full_name','text','required')+fld('Phone number','phone','tel','required inputmode=numeric')+fld('Referral code (optional)','ref'):''}${SB}Send me a code</button></form><button class="btn o" style="margin-top:12px" data-a="mode" data-p="login">Back to sign in</button>${legal}</main>`}
+
+function home(){const nm=(PR&&PR.full_name||'').trim().split(' ')[0]||'there';return `<div class="top"><div class="av">${esc(nm[0].toUpperCase())}</div><div class="hi grow"><small>Welcome back</small><b>${esc(nm)}</b></div></div>
+<div class="bal"><small>Available balance</small><div class="amt">${hide?'₦ ••••••':N(C.bal)}<button class="ib" data-a="eye" aria-label="Show or hide balance">${I(hide?'eyeoff':'eye',18)}</button></div><div class="acts"><button class="pill" data-go="wallet">${I('plus',16)} Add money</button><button class="pill g" data-go="history">${I('list',16)} Transactions</button></div></div>
+<div class="sec"><h2>Services</h2></div>${grid()}
+<div class="sec"><h2>Recent transactions</h2><button class="lk" data-go="history">See all</button></div><div class="c">${txl(C.tx)}</div>`}
+
+function planCards(){const pl=O.plans||[];if(!pl.length)return '<p class="m">Plans could not be loaded. Try again shortly.</p>';
+ const tabs=['Daily','Weekly','Monthly','Others'].filter(x=>pl.some(p=>p.tab===x));
+ return `<label>Choose a plan</label><div class="chips" style="margin-top:8px">${tabs.map(x=>`<button type="button" class="chip${x===O.tab?' on':''}" data-a="tab" data-p="${x}">${x}</button>`).join('')}</div><div class="plans">${pl.filter(p=>p.tab===O.tab).map(p=>`<button type="button" class="pl${p.code===O.plan?' on':''}" data-a="pick" data-p="${esc(p.code)}"><b>${esc(p.size||p.name.slice(0,16))}</b><small>${esc(p.valid||'')}</small><span class="pr">${N(p.price).replace('.00','')}</span></button>`).join('')}</div>`}
+
+function recentRow(){const r=recents();return r.length?`<label>Recent numbers</label><div class="chips" style="margin-top:8px">${r.map(x=>`<button type="button" class="chip" data-a="fill" data-p="${esc(x)}">${esc(x)}</button>`).join('')}</div>`:''}
+function svcForm(t){
+ if(t==='airtime')return `<form data-f="buy"><div class="c"><label>Network</label>${netRow(O.net)}${fld('Phone number','phone','tel','required inputmode=numeric placeholder="08012345678"')}${recentRow()}${fld('Amount (₦50 to ₦50,000)','amount','number','min=50 max=50000 required inputmode=numeric')}${amts([100,200,500,1000])}</div>${SB}Continue</button></form>`;
+ if(t==='data')return `<form data-f="buy"><div class="c"><label>Network</label>${netRow(O.net)}${fld('Phone number','phone','tel','required inputmode=numeric placeholder="08012345678"')}${recentRow()}</div><div class="c">${planCards()}</div>${SB}Continue</button></form>`;
+ if(t==='electricity')return `<form data-f="buy"><div class="c">${sel('Distribution company','disco',Object.entries(DISCO),O.f&&O.f.disco)}${sel('Meter type','mt',[['prepaid','Prepaid'],['postpaid','Postpaid']],O.f&&O.f.mt)}${fld('Meter number','meter','text','required inputmode=numeric')}${fld('Amount (₦500 minimum)','amount','number','min=500 required inputmode=numeric')}${fld('Phone number','phone','tel','required inputmode=numeric')}${O.cust?`<div class="rw"><span>Customer</span><span>${esc(O.cust)}</span></div>`:''}</div>${SB}${O.cust?'Continue':'Verify meter'}</button></form>`;
+ if(t==='cable')return `<form data-f="buy"><div class="c">${provRow(O.net)}${O.vars&&O.vars.length?sel('Bouquet','plan',O.vars.map(v=>[v.code,`${v.name} · ${N(v.price)}`]),O.f&&O.f.plan):'<p class="m">Bouquets could not be loaded. Try again shortly.</p>'}${fld('Smartcard / IUC number','card','text','required inputmode=numeric')}${fld('Phone number','phone','tel','required inputmode=numeric')}${O.cust?`<div class="rw"><span>Customer</span><span>${esc(O.cust)}</span></div>`:''}</div>${SB}${O.cust?'Continue':'Verify smartcard'}</button></form>`;
+ if(t==='exam_pin')return `<form data-f="buy"><div class="c">${O.vars&&O.vars.length?sel('Product','plan',O.vars.map(v=>[v.code,`${v.name} · ${N(v.price)}`]),O.f&&O.f.plan):'<p class="m">Products could not be loaded. Try again shortly.</p>'}${fld('Phone number','phone','tel','required inputmode=numeric')}</div>${SB}Continue</button></form>`;
+ const c=C.gen||{};return `<div class="c"><b>Airtime to cash</b><p class="m">Rate: ${+c.airtime_cash_rate||0}% of the airtime value paid back to you as cash.</p>${c.airtime_cash_receiver_phone?`<div class="rw"><span>Send airtime to</span><span>${esc(c.airtime_cash_receiver_phone)}</span></div><p class="m">${esc(c.airtime_cash_note||'')}</p>`:'<p class="m">Not available yet. Check back soon.</p>'}</div>`}
+
+function sheetHtml(){const s=O.sheet;if(!s)return '';const low=(C.bal||0)<s.total;
+ return `<div class="ov"><div class="shx"><h3>${s.title}</h3><div>${s.rows.map(([a,b])=>`<div class="rw"><span>${esc(a)}</span><span>${esc(b)}</span></div>`).join('')}<div class="rw"><span>You pay</span><span>${N(s.total)}</span></div><div class="rw"><span>Wallet balance</span><span>${N(C.bal)}</span></div></div>${low?'<p class="warn">Your wallet balance is too low.</p>':''}<div class="row" style="margin-top:14px"><button class="btn o" data-a="cancel">Cancel</button>${low?'<button class="btn" data-go="wallet">Add money</button>':'<button class="btn" data-a="confirm">Pay '+N(s.total)+'</button>'}</div></div></div>`}
+
+function receipt(){const t=C.r;if(!t)return bar('Receipt','history')+'<p class="m">Loading…</p>';
+ const s=t.status,ok=s==='successful',bad=s==='failed',ic=ok?['check','t1','Payment successful']:bad?['x','t5','Payment failed']:['clock','t3','Processing'];
+ return bar('Receipt','history')+`<div class="c"><div class="rh"><div class="ring ${ic[1]}">${I(ic[0],32)}</div><h2>${ic[2]}</h2><small>${DT(t.created_at)}</small><div class="big">${N(t.amount)}</div></div>
+ <div class="rw"><span>Service</span><span>${esc(t.product_name)}</span></div>${t.user_identifier?`<div class="rw"><span>Recipient</span><span>${esc(t.user_identifier)}</span></div>`:''}<div class="rw"><span>Status</span><span class="st ${s}">${s}</span></div><div class="rw"><span>Reference</span><span>${esc(t.request_id)}</span></div>
+ ${t.purchased_code?`<div style="margin-top:12px"><small>Token / PIN</small><div class="tok"><span>${esc(t.purchased_code)}</span><button data-a="copy" data-p="${esc(t.purchased_code)}" aria-label="Copy">${I('copy',20)}</button></div></div>`:''}
+ ${s==='pending'||s==='processing'?`<p class="m">Your money is safe. If this cannot be completed, it is returned to your wallet automatically.</p><button class="btn" data-a="requery" data-p="${esc(t.request_id)}">Check status</button>`:''}${bad?'<p class="m">This purchase did not go through. Your wallet was refunded.</p>':''}</div><button class="btn o" data-go="home">Done</button>`}
+
+function historyV(){const f=O.flt||'all',map={all:'All',airtime:'Airtime',data:'Data',electricity:'Electricity',cable:'TV',wallet_funding:'Funding'};
+ const l=(C.tx||[]).filter(t=>f==='all'||t.transaction_type===f);
+ return bar('Transactions')+`<div class="chips">${Object.entries(map).map(([k,v])=>`<button class="chip${k===f?' on':''}" data-a="flt" data-p="${k}">${v}</button>`).join('')}</div><div class="c">${txl(l)}</div>`}
+
+function walletV(){const c=C.gen||{};return bar('Wallet')+`<div class="bal"><small>Available balance</small><div class="amt">${N(C.bal)}</div></div>
+<div class="sec"><h2>Add money instantly</h2></div><form class="c" data-f="pay"><p class="m" style="margin-top:0">Pay by card, bank transfer or USSD. Your wallet is credited automatically.</p>${fld('Amount (₦100 minimum)','amt','number','min=100 max=500000 required inputmode=numeric')}${amts([1000,2000,5000,10000])}${SB}Add money</button></form>
+<details class="c"><summary>Pay into our account (needs approval) ${I('chev',18)}</summary><div style="margin-top:12px">${c.funding_account_number?`<div class="rw"><span>Bank</span><span>${esc(c.funding_bank_name)}</span></div><div class="rw"><span>Account name</span><span>${esc(c.funding_account_name)}</span></div><div class="rw"><span>Account number</span><span>${esc(c.funding_account_number)}</span></div>`:'<p class="m">Not available yet.</p>'}<form data-f="fund" style="margin-top:12px">${fld('Amount sent (₦)','amt','number','min=1 required')}${fld('Bank reference','ref','text','required')}${fld('Note (optional)','note')}<button class="btn">I have paid</button></form></div></details>
+<div class="sec"><h2>Funding requests</h2></div><div class="c">${(C.fund||[]).length?C.fund.map(f=>`<div class="tx" style="cursor:default"><div class="ic t8">${I('down',20)}</div><div class="grow"><b>${N(f.amount)}</b><small>${DT(f.created_at)}</small></div><span class="st ${f.status}">${f.status}</span></div>`).join(''):'<p class="m" style="text-align:center">None yet.</p>'}</div>`}
+
+function refsV(){const r=C.refs||[];return bar('Referral','home')+`<div class="c"><small>Your referral code</small><div class="tok"><span>${esc(PR&&PR.referral_code)}</span><button data-a="copy" data-p="${esc(PR&&PR.referral_code)}" aria-label="Copy">${I('copy',20)}</button></div><p class="m">Friends who sign up with this code are counted here.</p><div class="k"><div class="c"><small>Referred</small><b>${r.length}</b></div><div class="c"><small>Earned</small><b>${N(r.reduce((a,x)=>a+Number(x.earned_amount||0),0))}</b></div></div></div>`}
+
+function profileV(){const p=PR||{},nm=(p.full_name||p.email||'?').trim();return bar('Profile')+`<div class="c" style="text-align:center"><div class="av" style="width:64px;height:64px;font-size:26px;margin:0 auto 10px">${esc(nm[0].toUpperCase())}</div><b style="font-size:17px">${esc(p.full_name||'Your account')}</b><br><small>${esc(p.email)}</small><div style="margin-top:10px"><span class="pillst ${p.kyc_status}">Identity: ${esc(p.kyc_status)}</span></div></div>
+<form class="c" data-f="prof"><label>Full name<input name="name" value="${esc(p.full_name)}" required></label><label>Phone number<input name="phone" type="tel" value="${esc(p.phone_number||'')}"></label><button class="btn">Save changes</button></form>
+<div class="c"><button class="menu" data-go="refs"><span class="ic t7" style="width:38px;height:38px">${I('gift',18)}</span><span class="grow">Referral</span>${I('chev',18)}</button></div>
+<form class="c" data-f="newpin"><b>Sign-in PIN</b><p class="m" style="margin:4px 0 10px">Set or change the PIN you use to sign in.</p><label>New PIN<input name="pin" type="password" inputmode="numeric" autocomplete="new-password" maxlength="10" required></label><label>Confirm PIN<input name="pin2" type="password" inputmode="numeric" autocomplete="new-password" maxlength="10" required></label><button class="btn">Save PIN</button></form>
+<form class="c" data-f="kyc"><b>Identity verification</b><p class="m" style="margin:4px 0 10px">Upload a valid ID document for review.</p><input type="file" name="doc" accept="image/*,.pdf"><button class="btn">Submit document</button></form>
+<div class="c"><a class="menu" href="/privacy.html"><span class="grow">Privacy Policy</span>${I('chev',18)}</a><a class="menu" href="/terms.html"><span class="grow">Terms of Use</span>${I('chev',18)}</a><a class="menu" href="/delete-account.html" style="color:var(--bad)"><span class="grow">Delete my account</span>${I('chev',18)}</a></div>
+<button class="btn o" data-a="out">Sign out</button>`}
+
+const vtLine=()=>{const c=C.cfg;if(!c||c.configured===undefined)return '<small>Checking VTpass…</small>';if(!c.configured)return '<b>Keys not added yet</b>';const k=c.credentialsOk||{},env=esc(c.environment);
+ if(k.read&&k.write)return `<b>Keys connected</b> · ${env} mode<br><small>VTpass balance: ${c.balance==null?'not available':N(c.balance)}</small>`;
+ const why=!k.read&&!k.write?`VTpass rejected the API key. Check that all three keys come from your ${env} VTpass account (sandbox.vtpass.com for testing, vtpass.com for live).`:!k.write?'VTpass rejected the SECRET key (starts with SK_). Copy it again.':'VTpass rejected the PUBLIC key (starts with PK_). Copy it again.';
+ return `<b style="color:var(--bad)">VTpass is rejecting your keys</b> · ${env} mode<br><small>${why}</small>`};
+function adminV(){const s=C.sum||{},g=(C.set||[]).find(x=>x.service_id==='general')||{};
+ return bar('Admin')+`<div class="k"><div class="c"><small>Users</small><b>${s.users_count??'-'}</b></div><div class="c"><small>Transactions</small><b>${s.transactions_count??'-'}</b></div><div class="c"><small>Profit earned</small><b>${N(s.successful_revenue)}</b></div><div class="c"><small>Pending funding</small><b>${s.pending_funding_count??'-'}</b></div></div>
+ <div class="c"><small>VTpass</small><br>${vtLine()}</div>
+ <div class="sec"><h2>Funding requests</h2></div><div class="c">${(C.pf||[]).map(f=>`<div class="tx" style="cursor:default"><div class="grow"><b>${esc(f.profiles&&f.profiles.full_name||'User')}</b><small>${N(f.amount)} · ${esc(f.bank_reference)}</small></div><div class="row"><button class="btn s" data-a="fok" data-p="${f.id}">Approve</button><button class="btn s d" data-a="fno" data-p="${f.id}">Reject</button></div></div>`).join('')||'<p class="m">Nothing pending.</p>'}</div>
+ <div class="sec"><h2>Identity reviews</h2></div><div class="c">${(C.pk||[]).map(u=>`<div class="tx" style="cursor:default"><div class="grow"><b>${esc(u.full_name||u.email)}</b><button class="lk" data-a="kview" data-p="${esc(u.kyc_document_url)}">View document</button></div><div class="row"><button class="btn s" data-a="kok" data-s="verified" data-p="${u.id}">Verify</button><button class="btn s d" data-a="kok" data-s="rejected" data-p="${u.id}">Reject</button></div></div>`).join('')||'<p class="m">Nothing pending.</p>'}</div>
+ <div class="sec"><h2>Pricing and availability</h2></div><p class="m" style="margin-top:-4px">Your profit is added on top of the VTpass price.</p>${['airtime','data','electricity','cable','exam_pin'].map(t=>{const r=(C.set||[]).find(x=>x.service_id===t)||{enabled:true,fixed_profit:0,percentage_profit:0};return `<form class="c" data-f="set" data-t="${t}"><div class="row sp"><b>${TN[t]}</b><label class="row" style="margin:0"><input type="checkbox" name="on" ${r.enabled?'checked':''}> Enabled</label></div><div class="row" style="margin-top:8px"><label style="flex:1">Fixed profit (₦)<input name="fixed" type="number" min="0" step="0.01" value="${r.fixed_profit}"></label><label style="flex:1">Percent profit<input name="pct" type="number" min="0" max="100" step="0.001" value="${r.percentage_profit}"></label></div><button class="btn s">Save</button></form>`}).join('')}
+ <div class="sec"><h2>Funding and airtime-to-cash</h2></div><form class="c" data-f="gen"><label>Bank name<input name="bank" value="${esc(g.funding_bank_name||'')}"></label><label>Account name<input name="aname" value="${esc(g.funding_account_name||'')}"></label><label>Account number<input name="acct" value="${esc(g.funding_account_number||'')}"></label><label>Airtime cash rate (%)<input name="rate" type="number" min="0" max="100" step="0.001" value="${+g.airtime_cash_rate||0}"></label><label>Airtime receiver phone<input name="rphone" type="tel" value="${esc(g.airtime_cash_receiver_phone||'')}"></label><label>Payout note<input name="note" value="${esc(g.airtime_cash_note||'')}"></label><button class="btn">Save</button></form>`}
+
+function draw(loading){const a=$('#app');if(!U){a.innerHTML=auth();return}
+ let b,nav=true;
+ if(loading&&!C.tx&&V!=='svc')b='<p class="m" style="margin-top:40px">Loading…</p>';
+ else if(V==='home')b=home();
+ else if(V==='svc'){b=bar(TN[P]||'Service','home')+svcForm(P);nav=false}
+ else if(V==='receipt'){b=receipt();nav=false}
+ else if(V==='refs'){b=refsV();nav=false}
+ else if(V==='wallet')b=walletV();else if(V==='history')b=historyV();else if(V==='profile')b=profileV();
+ else if(V==='admin'&&ADM)b=adminV();else b=home();
+ const tabs=[['home','home','Home'],['wallet','wallet','Wallet'],['history','list','History'],['profile','user','Profile']];if(ADM)tabs.push(['admin','shield','Admin']);
+ a.innerHTML=`<main>${b}</main>${sheetHtml()}${nav?`<nav><div>${tabs.map(([k,i,t])=>`<button data-go="${k}" class="${V===k?'on':''}">${I(i,22)}${t}</button>`).join('')}</div></nav>`:''}`}
+
+(function(){const m=location.hash.match(/error_description=([^&]+)/);if(m)setTimeout(()=>T(decodeURIComponent(m[1].replace(/\+/g,' '))+' Please request a new email.'),700)})();
+async function afterPay(){if(!U||!/[?&](trxref|reference)=/.test(location.search))return;history.replaceState(null,'',location.pathname);T('Payment received. Updating your wallet…');await go('wallet');
+ for(let i=0;i<5;i++){await new Promise(r=>setTimeout(r,2500));if(V!=='wallet')return;try{C.bal=await wallet();C.fund=must(await sb.from('manual_funding_requests').select('*').eq('user_id',U.id).order('created_at',{ascending:false}).limit(20));draw()}catch(e){}}}
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+boot().then(afterPay).then(()=>{if(U)setTimeout(()=>getVars('mtn-data').catch(()=>{}),1500)});
+</script></body></html>
